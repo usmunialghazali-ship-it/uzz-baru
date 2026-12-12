@@ -14,7 +14,7 @@ function fixHp(h){h=''+h;h=h.replace(/[^0-9]/g,'');if(h.indexOf('0')===0)h='62'+
 function fmt(d){var x=new Date(d);var s=''+x.getDate();if(s.length<2)s='0'+s;return s}
 function fmtLong(d){var x=new Date(d);return fmt(d)+' '+BULAN[x.getMonth()]+' '+x.getFullYear()}
 function getJml(c){return c.jml||4}
-function waText(c){var jml=getJml(c);var lines='';for(var i=0;i<jml;i++){lines+=fmt(c.dates[i]);if(i<c.isi)lines+='✔️';if(i<jml-1)lines+='\n';}var hpShow=c.hpPaket||c.hp;var judul=c.jml===2?'Rincian Aktivasi Paket 2minggu':'Rincian Aktivasi Paket 1bulan';return c.nama+' '+hpShow+'\n═════════════════════\n  _'+judul+'_\n═════════════════════\n'+lines+'\n═════════════════════\n_Paket Anda akan Berakhir pada:_\n          *'+fmtLong(c.akhir)+'*\n ̶ ̶ ̶ ̶ ̶ ̶';}
+function waText(c){var jml=getJml(c);var lines='';for(var i=0;i<jml;i++){lines+=fmt(c.dates[i]);if(i<c.isi)lines+='✔️';if(i<jml-1)lines+='\n';}var hpShow=c.hpPaket||c.hp;var judul=c.jml===2?'Rincian Aktivasi Paket 2minggu':'Rincian Aktivasi Paket 1bulan';return c.nama+' '+hpShow+'\n═════════════════════\n  _'+judul+'_\n═════════════════════\n'+lines+'\n═════════════════════\n_Paket Anda akan Berakhir pada:_\n          *'+fmtLong(c.akhir)+'*';}
 function save(){localStorage.setItem('uzz',JSON.stringify(data))}
 function hitungAkhir(c){var last=new Date(c.dates[c.dates.length-1]);last.setDate(last.getDate()+6);c.akhir=last.toISOString();}
 function showToast(msg){var t=document.getElementById('toast');t.innerText=msg;t.style.display='block';setTimeout(function(){t.style.display='none'},3000);}
