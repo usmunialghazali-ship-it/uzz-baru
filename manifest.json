@@ -1,0 +1,15 @@
+{
+  "name": "UZZ - Kelola Paket",
+  "short_name": "UZZ",
+  "start_url": "./kelola.html",
+  "display": "standalone",
+  "background_color": "#0a1a3a",
+  "theme_color": "#0a1a3a",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
